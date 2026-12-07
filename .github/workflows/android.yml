@@ -1,0 +1,25 @@
+name: Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.3.0
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Export Android APK
+        run: |
+          mkdir -p build
+          godot --headless --path . --export-debug "Android" build/ne_otvechay.apk
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ne-otvechay-android
+          path: build/ne_otvechay.apk
+          if-no-files-found: error
